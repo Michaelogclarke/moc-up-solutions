@@ -29,9 +29,9 @@ export default function About() {
 
             {/* Floating badge */}
             <div className="absolute -bottom-4 -right-4 bg-white rounded-2xl shadow-xl p-5 border border-gray-100">
-              <div className="text-3xl font-black text-cobalt">50+</div>
+              <div className="text-3xl font-black text-cobalt">New</div>
               <div className="text-xs text-deep-slate/50 font-medium mt-0.5">
-                Happy Clients
+                &amp; Ready to Deliver
               </div>
             </div>
           </div>
@@ -47,14 +47,13 @@ export default function About() {
               <span className="text-cobalt">About Your Success</span>
             </h2>
             <p className="text-deep-slate/60 text-lg leading-relaxed mb-6">
-              MóC Up Solutions is a digital agency built on the belief that great design
-              and smart strategy should be accessible to every ambitious business — not
-              just the big ones.
+              MóC Up Solutions is a fresh digital agency with a simple belief — every
+              business deserves a great online presence, regardless of size or budget.
             </p>
             <p className="text-deep-slate/60 leading-relaxed mb-8">
-              We work closely with our clients to understand their goals, their users,
-              and their market. Then we craft digital solutions that are as effective as
-              they are beautiful.
+              We&apos;re new, and we use that to our advantage. No complacency, no
+              cookie-cutter templates. Every project gets our full attention, from the
+              first conversation to launch day and beyond.
             </p>
 
             <ul className="space-y-3">

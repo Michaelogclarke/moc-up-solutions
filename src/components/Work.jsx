@@ -3,21 +3,23 @@ import { ArrowUpRight } from 'lucide-react'
 
 const projects = [
   {
-    title: 'Apex Fitness',
-    category: 'Brand & Web Design',
-    year: '2024',
+    title: 'Just Cakes Bakery',
+    category: 'Web Design',
+    year: '2025',
     description:
-      'Complete brand overhaul and high-conversion website for a premium gym chain. New identity drove a 40% increase in membership enquiries within 3 months.',
-    tags: ['Branding', 'React', 'SEO'],
+      'Website for an allergy-friendly bakery in Ballykelly. Built to clearly communicate their specialism — cakes for people who can\'t eat cake — and make it easy to get in touch.',
+    tags: ['Web Design', 'Small Business', 'SEO'],
     bg: '#0d0f14',
+    screenshot: 'https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.justcakesbakery.com%2F?w=1920&h=1080',
     highlight: '#2E5BFF',
+    url: 'https://www.justcakesbakery.com',
   },
   {
     title: 'NorthLight Law',
     category: 'Web Development',
     year: '2024',
     description:
-      'Professional website with a secure client portal and headless CMS for a Dublin law firm. Reduced admin overhead by 6 hours per week.',
+      'Clean, professional website with a simple client intake form for a Dublin law firm. Built to build trust and convert visitors into enquiries.',
     tags: ['Next.js', 'CMS', 'UX Design'],
     bg: '#0d1117',
     highlight: '#00F5FF',
@@ -27,7 +29,7 @@ const projects = [
     category: 'E-commerce & Brand',
     year: '2023',
     description:
-      'End-to-end e-commerce and full visual identity for a sustainable plant brand. Launched to €45k revenue within the first quarter.',
+      'E-commerce store and visual identity for a sustainable plant brand. Focused on clean design that reflects the brand values and makes buying easy.',
     tags: ['Shopify', 'Branding', 'UI/UX'],
     bg: '#0a1a0d',
     highlight: '#00F5FF',
@@ -37,7 +39,7 @@ const projects = [
     category: 'Digital Strategy & Web',
     year: '2023',
     description:
-      'SEO-led content strategy and a custom event booking platform for a Dublin hospitality group. Organic traffic tripled in 6 months.',
+      'Website and basic SEO setup for a Dublin events company. Simple, fast, and built to be found — helping them get more bookings from search.',
     tags: ['Strategy', 'SEO', 'Development'],
     bg: '#130d0d',
     highlight: '#2E5BFF',
@@ -113,11 +115,19 @@ export default function Work() {
           className="flex h-full"
           style={{ width: `${N * 100}vw`, willChange: 'transform' }}
         >
-          {projects.map(({ title, category, year, description, tags, bg, highlight }) => (
+          {projects.map(({ title, category, year, description, tags, bg, highlight, url, screenshot }) => (
             <div
               key={title}
               className="relative flex flex-col justify-end px-8 md:px-16 lg:px-24 pb-20"
-              style={{ width: '100vw', background: bg }}
+              style={{
+                width: '100vw',
+                background: bg,
+                ...(screenshot && {
+                  backgroundImage: `linear-gradient(to top, rgba(0,0,0,0.92) 40%, rgba(0,0,0,0.55) 70%, rgba(0,0,0,0.4) 100%), url(${screenshot})`,
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center top',
+                }),
+              }}
             >
               {/* Top bar */}
               <div className="absolute top-8 left-8 md:left-16 lg:left-24 flex items-center gap-3">
@@ -161,12 +171,24 @@ export default function Work() {
               </div>
 
               {/* Arrow */}
-              <div
-                className="absolute bottom-20 right-8 md:right-16 lg:right-24 w-11 h-11 rounded-full border flex items-center justify-center cursor-pointer hover:scale-110 transition-transform duration-200"
-                style={{ borderColor: `${highlight}44` }}
-              >
-                <ArrowUpRight size={16} style={{ color: highlight }} />
-              </div>
+              {url ? (
+                <a
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="absolute bottom-20 right-8 md:right-16 lg:right-24 w-11 h-11 rounded-full border flex items-center justify-center cursor-pointer hover:scale-110 transition-transform duration-200"
+                  style={{ borderColor: `${highlight}44` }}
+                >
+                  <ArrowUpRight size={16} style={{ color: highlight }} />
+                </a>
+              ) : (
+                <div
+                  className="absolute bottom-20 right-8 md:right-16 lg:right-24 w-11 h-11 rounded-full border flex items-center justify-center"
+                  style={{ borderColor: `${highlight}44` }}
+                >
+                  <ArrowUpRight size={16} style={{ color: highlight }} />
+                </div>
+              )}
 
               {/* Pill indicators */}
               <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-2">

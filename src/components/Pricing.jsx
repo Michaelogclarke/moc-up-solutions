@@ -1,163 +1,119 @@
-import { CheckCircle2, Zap } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 
 const plans = [
   {
-    name: 'Starter',
-    price: '1,500',
-    description: 'Perfect for new businesses that need a strong digital foundation.',
-    features: [
-      'Up to 5-page website',
-      'Mobile-responsive design',
-      'Basic SEO setup',
-      'Contact form integration',
-      '30-day post-launch support',
-      'Google Analytics setup',
-    ],
-    cta: 'Get Started',
+    name: 'Sketch',
+    tagline: 'Get online fast',
+    price: '499',
+    description: 'A clean, professional website to get your business online without the big price tag.',
+    features: ['3–5 page website', 'Mobile responsive', 'Contact form', 'Basic SEO', '2 rounds of revisions'],
+    cta: 'Start with Sketch',
     highlight: false,
   },
   {
-    name: 'Growth',
-    price: '3,500',
-    description: 'Ideal for growing businesses ready to invest in a serious online presence.',
-    features: [
-      'Up to 15-page website',
-      'Custom UI/UX design',
-      'Full SEO strategy & implementation',
-      'CMS integration (Sanity / Contentful)',
-      'Performance optimisation',
-      '60-day post-launch support',
-      'Analytics dashboard setup',
-    ],
-    cta: 'Most Popular',
+    name: 'Draft',
+    tagline: 'Build it properly',
+    price: '999',
+    description: 'A fully designed, content-managed website built to grow with your business.',
+    features: ['Up to 10 pages', 'Custom UI design', 'CMS so you can edit content', 'SEO setup', 'Google Analytics', '30-day support'],
+    cta: 'Start with Draft',
     highlight: true,
   },
   {
-    name: 'Scale',
-    price: 'Custom',
-    description: 'Full-service partnerships for ambitious brands with complex requirements.',
-    features: [
-      'Unlimited pages & scope',
-      'Full brand identity design',
-      'Custom web application development',
-      'Dedicated project manager',
-      'Ongoing retainer options',
-      'Priority support',
-      'Monthly strategy sessions',
-    ],
-    cta: 'Talk to Us',
+    name: 'Blueprint',
+    tagline: 'The full picture',
+    price: 'Let\'s Talk',
+    description: 'Brand identity, custom development, and strategy — scoped around exactly what you need.',
+    features: ['Everything in Draft', 'Brand identity design', 'Custom functionality', 'Ongoing support options', 'Strategy sessions'],
+    cta: 'Get a Custom Quote',
     highlight: false,
   },
 ]
 
 export default function Pricing() {
   return (
-    <section id="pricing" className="section-pad bg-white">
+    <section id="pricing" className="section-pad bg-ice">
       <div className="container-max">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-cobalt text-sm font-semibold uppercase tracking-widest">
-            Pricing
-          </span>
-          <h2 className="text-4xl md:text-5xl font-bold text-deep-slate mt-3 mb-5">
-            Transparent Pricing
-          </h2>
-          <p className="text-deep-slate/60 text-lg leading-relaxed">
-            No hidden fees, no surprises. Clear packages built around real business
-            needs — or we&apos;ll scope something bespoke.
+
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 pb-12 border-b border-gray-200 mb-4">
+          <div>
+            <span className="text-cobalt text-sm font-semibold uppercase tracking-widest">Pricing</span>
+            <h2 className="text-4xl md:text-5xl font-black text-deep-slate mt-3 tracking-tight">
+              Simple, Honest Pricing
+            </h2>
+          </div>
+          <p className="text-deep-slate/50 text-base leading-relaxed max-w-xs md:text-right">
+            No surprises. Pick a starting point and we&apos;ll tailor it to you.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-          {plans.map(({ name, price, description, features, cta, highlight }) => (
+        {/* Plan rows */}
+        <div className="divide-y divide-gray-200">
+          {plans.map(({ name, tagline, price, description, features, cta, highlight }) => (
             <div
               key={name}
-              className={`relative rounded-2xl p-8 flex flex-col ${
-                highlight
-                  ? 'bg-cobalt text-white shadow-2xl shadow-cobalt/30 scale-[1.02]'
-                  : 'bg-ice border border-gray-100'
+              className={`group grid grid-cols-1 md:grid-cols-[200px_1fr_auto] gap-6 md:gap-10 py-10 items-start transition-colors duration-200 ${
+                highlight ? 'md:-mx-6 md:px-6 rounded-xl bg-white shadow-sm border border-gray-100' : ''
               }`}
             >
-              {highlight && (
-                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
-                  <span className="inline-flex items-center gap-1.5 bg-spark text-deep-slate text-xs font-bold px-4 py-1.5 rounded-full shadow-lg">
-                    <Zap size={12} />
+              {/* Left — name + price */}
+              <div className="shrink-0">
+                {highlight && (
+                  <span className="inline-block text-xs font-bold uppercase tracking-widest text-cobalt bg-cobalt/10 px-3 py-1 rounded-full mb-3">
                     Most Popular
                   </span>
-                </div>
-              )}
-
-              <div className="mb-6">
-                <div
-                  className={`text-sm font-semibold uppercase tracking-widest mb-2 ${
-                    highlight ? 'text-spark' : 'text-cobalt'
-                  }`}
-                >
-                  {name}
-                </div>
-                <div className="flex items-end gap-1 mb-3">
-                  {price !== 'Custom' && (
-                    <span className={`text-lg font-medium ${highlight ? 'text-white/70' : 'text-deep-slate/50'}`}>
-                      €
-                    </span>
+                )}
+                <div className="text-2xl font-black text-deep-slate">{name}</div>
+                <div className="text-deep-slate/40 text-sm mt-0.5 mb-4">{tagline}</div>
+                <div className="flex items-baseline gap-1">
+                  {price !== "Let's Talk" && (
+                    <span className="text-deep-slate/40 text-base font-medium">€</span>
                   )}
-                  <span
-                    className={`text-4xl font-black ${
-                      highlight ? 'text-white' : 'text-deep-slate'
-                    }`}
-                  >
-                    {price}
-                  </span>
-                  {price !== 'Custom' && (
-                    <span className={`text-sm mb-1 ${highlight ? 'text-white/60' : 'text-deep-slate/40'}`}>
-                      /project
-                    </span>
+                  <span className="text-3xl font-black text-cobalt">{price}</span>
+                  {price !== "Let's Talk" && (
+                    <span className="text-deep-slate/40 text-sm">/project</span>
                   )}
                 </div>
-                <p
-                  className={`text-sm leading-relaxed ${
-                    highlight ? 'text-white/70' : 'text-deep-slate/60'
-                  }`}
-                >
-                  {description}
-                </p>
               </div>
 
-              <ul className="space-y-3 mb-8 flex-1">
-                {features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-2.5">
-                    <CheckCircle2
-                      size={16}
-                      className={`mt-0.5 shrink-0 ${highlight ? 'text-spark' : 'text-cobalt'}`}
-                    />
+              {/* Middle — description + features */}
+              <div>
+                <p className="text-deep-slate/60 text-sm leading-relaxed mb-5">{description}</p>
+                <div className="flex flex-wrap gap-2">
+                  {features.map((f) => (
                     <span
-                      className={`text-sm ${
-                        highlight ? 'text-white/80' : 'text-deep-slate/70'
-                      }`}
+                      key={f}
+                      className="text-xs font-medium text-deep-slate/60 bg-gray-100 rounded-full px-3 py-1.5"
                     >
-                      {feature}
+                      {f}
                     </span>
-                  </li>
-                ))}
-              </ul>
+                  ))}
+                </div>
+              </div>
 
-              <a
-                href="#contact"
-                className={`w-full text-center font-semibold py-3.5 rounded-full transition-all duration-200 cursor-pointer text-sm ${
-                  highlight
-                    ? 'bg-white text-cobalt hover:bg-white/90'
-                    : 'bg-cobalt text-white hover:bg-cobalt/90 shadow-lg shadow-cobalt/20'
-                }`}
-              >
-                {cta}
-              </a>
+              {/* Right — CTA */}
+              <div className="shrink-0 md:pt-1">
+                <a
+                  href="#contact"
+                  className={`inline-flex items-center gap-2 font-semibold text-sm px-6 py-3 rounded-full cursor-pointer transition-all duration-200 whitespace-nowrap ${
+                    highlight
+                      ? 'bg-cobalt text-white hover:bg-cobalt/90 shadow-lg shadow-cobalt/20'
+                      : 'border border-gray-200 text-deep-slate hover:border-cobalt hover:text-cobalt'
+                  }`}
+                >
+                  {cta}
+                  <ArrowRight size={14} />
+                </a>
+              </div>
             </div>
           ))}
         </div>
 
-        <p className="text-center text-deep-slate/40 text-sm mt-8">
-          All prices are starting rates. Final pricing depends on project scope.{' '}
+        <p className="text-deep-slate/40 text-sm mt-8">
+          All prices are starting points — final cost depends on scope.{' '}
           <a href="#contact" className="text-cobalt hover:underline cursor-pointer">
-            Get a custom quote →
+            Not sure which plan? Just ask →
           </a>
         </p>
       </div>

@@ -5,7 +5,7 @@ const testimonials = [
     name: 'Sarah Connolly',
     role: 'Founder, Bloom Botanics',
     quote:
-      "MóC Up Solutions completely transformed our online presence. The new site looks stunning and our conversion rate has gone up by over 40%. Couldn't recommend them more highly.",
+      "Working with MóC Up Solutions was great from start to finish. They were easy to deal with, understood what we needed, and delivered a site we're really proud of.",
     initials: 'SC',
     color: 'bg-cobalt',
   },
@@ -13,7 +13,7 @@ const testimonials = [
     name: 'James Harrington',
     role: 'Managing Partner, NorthLight Law',
     quote:
-      'Professional, responsive, and genuinely invested in our success. They delivered a polished website with a client portal that has saved us hours every week.',
+      'Really impressed with the professionalism for such a new agency. They kept us informed throughout and the final website was exactly what we were looking for.',
     initials: 'JH',
     color: 'bg-deep-slate',
   },
@@ -21,7 +21,7 @@ const testimonials = [
     name: 'Ciara Murphy',
     role: 'CEO, Harbour Events',
     quote:
-      'The team understood our business immediately. The SEO strategy they built has tripled our organic traffic in six months. Exceptional value and expertise.',
+      'Straightforward to work with and genuinely passionate about what they do. You can tell they care about the outcome, not just getting the job done.',
     initials: 'CM',
     color: 'bg-cobalt',
   },
@@ -39,7 +39,7 @@ export default function Testimonials() {
             What Our Clients Say
           </h2>
           <p className="text-deep-slate/60 text-lg leading-relaxed">
-            We measure success by the results we deliver for the people we work with.
+            Early days, but already building relationships we&apos;re proud of.
           </p>
         </div>
 
